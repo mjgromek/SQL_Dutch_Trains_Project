@@ -1,0 +1,110 @@
+SELECT 
+    DISTINCT(EXTRACT(HOUR FROM stop_departure_time)) as hour, 
+    ROUND(AVG(stop_departure_delay),2) AS delay
+FROM train_services
+WHERE stop_departure_time IS NOT NULL
+GROUP BY hour
+ORDER BY delay DESC
+
+
+/*
+[
+  {
+    "hour": "3",
+    "delay": "1.89"
+  },
+  {
+    "hour": "2",
+    "delay": "1.36"
+  },
+  {
+    "hour": "1",
+    "delay": "1.27"
+  },
+  {
+    "hour": "0",
+    "delay": "1.15"
+  },
+  {
+    "hour": "8",
+    "delay": "1.07"
+  },
+  {
+    "hour": "19",
+    "delay": "1.05"
+  },
+  {
+    "hour": "18",
+    "delay": "1.03"
+  },
+  {
+    "hour": "20",
+    "delay": "1.02"
+  },
+  {
+    "hour": "17",
+    "delay": "0.99"
+  },
+  {
+    "hour": "23",
+    "delay": "0.98"
+  },
+  {
+    "hour": "9",
+    "delay": "0.97"
+  },
+  {
+    "hour": "21",
+    "delay": "0.97"
+  },
+  {
+    "hour": "7",
+    "delay": "0.95"
+  },
+  {
+    "hour": "22",
+    "delay": "0.94"
+  },
+  {
+    "hour": "4",
+    "delay": "0.90"
+  },
+  {
+    "hour": "16",
+    "delay": "0.85"
+  },
+  {
+    "hour": "10",
+    "delay": "0.83"
+  },
+  {
+    "hour": "15",
+    "delay": "0.79"
+  },
+  {
+    "hour": "6",
+    "delay": "0.76"
+  },
+  {
+    "hour": "11",
+    "delay": "0.76"
+  },
+  {
+    "hour": "14",
+    "delay": "0.73"
+  },
+  {
+    "hour": "13",
+    "delay": "0.72"
+  },
+  {
+    "hour": "12",
+    "delay": "0.71"
+  },
+  {
+    "hour": "5",
+    "delay": "0.70"
+  }
+]
+
+*/

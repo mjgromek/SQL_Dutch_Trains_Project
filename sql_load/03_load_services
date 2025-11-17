@@ -1,0 +1,23 @@
+/*
+1. Open pgAdmin
+2. In Object Explorer (left-hand pane), navigate to `dutch_trains` database
+3. Right-click `dutch_trains` and select `PSQL Tool`
+    - This opens a terminal window to write the following code
+4. Get the absolute file path of your csv files
+    1. Find path by right-clicking a CSV file in VS Code and selecting “Copy Path”
+5. Paste the following into `PSQL Tool`, (with the CORRECT file path)
+
+\copy train_services FROM 'C:/Users/axerz/Desktop/SQL_Dutch_Trains_Project/data/services-2024-10.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL '', ENCODING 'UTF8');
+
+\copy train_services FROM 'C:/Users/axerz/Desktop/SQL_Dutch_Trains_Project/data/services-2024-11.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL '', ENCODING 'UTF8');
+
+\copy train_services FROM 'C:/Users/axerz/Desktop/SQL_Dutch_Trains_Project/data/services-2024-12.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL '', ENCODING 'UTF8');
+
+\copy train_services FROM 'C:/Users/axerz/Desktop/SQL_Dutch_Trains_Project/data/services-2025-01.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL '', ENCODING 'UTF8');
+
+\copy train_services FROM 'C:/Users/axerz/Desktop/SQL_Dutch_Trains_Project/data/services-2025-02.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL '', ENCODING 'UTF8');
+
+\copy train_services FROM 'C:/Users/axerz/Desktop/SQL_Dutch_Trains_Project/data/services-2025-03.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL '', ENCODING 'UTF8');
+
+*/
+

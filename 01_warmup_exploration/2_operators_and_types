@@ -1,0 +1,140 @@
+SELECT service_company, COUNT(DISTINCT service_rdt_id) as service_count
+FROM train_services
+GROUP BY service_company
+ORDER BY service_count DESC
+
+/*
+[
+  {
+    "service_company": "NS",
+    "service_count": "754830"
+  },
+  {
+    "service_company": "Arriva",
+    "service_count": "236699"
+  },
+  {
+    "service_company": "Blauwnet",
+    "service_count": "73567"
+  },
+  {
+    "service_company": "R-net",
+    "service_count": "42506"
+  },
+  {
+    "service_company": "RRReis",
+    "service_count": "22639"
+  },
+  {
+    "service_company": "NS Int",
+    "service_count": "20477"
+  },
+  {
+    "service_company": "Eurobahn",
+    "service_count": "17314"
+  },
+  {
+    "service_company": "DB",
+    "service_count": "13389"
+  },
+  {
+    "service_company": "VIAS",
+    "service_count": "8977"
+  },
+  {
+    "service_company": "Breng",
+    "service_count": "6986"
+  },
+  {
+    "service_company": "NMBS",
+    "service_count": "6379"
+  },
+  {
+    "service_company": "Eu Sleeper",
+    "service_count": "170"
+  },
+  {
+    "service_company": "NS Interna",
+    "service_count": "64"
+  },
+  {
+    "service_company": "200",
+    "service_count": "11"
+  },
+  {
+    "service_company": "Keolis",
+    "service_count": "7"
+  }
+]
+*/
+
+SELECT DISTINCT service_type
+FROM train_services
+
+/*
+[
+  {
+    "service_type": "Belbus"
+  },
+  {
+    "service_type": "Bus"
+  },
+  {
+    "service_type": "EuroCity"
+  },
+  {
+    "service_type": "Eurocity Direct"
+  },
+  {
+    "service_type": "European Sleeper"
+  },
+  {
+    "service_type": "Eurostar"
+  },
+  {
+    "service_type": "Extra trein"
+  },
+  {
+    "service_type": "ICE International"
+  },
+  {
+    "service_type": "Int. Trein"
+  },
+  {
+    "service_type": "Intercity"
+  },
+  {
+    "service_type": "Intercity direct"
+  },
+  {
+    "service_type": "Metro ipv trein"
+  },
+  {
+    "service_type": "Nachttrein"
+  },
+  {
+    "service_type": "Nightjet"
+  },
+  {
+    "service_type": "Snelbus ipv trein"
+  },
+  {
+    "service_type": "Sneltrein"
+  },
+  {
+    "service_type": "Speciale Trein"
+  },
+  {
+    "service_type": "Sprinter"
+  },
+  {
+    "service_type": "Stopbus ipv trein"
+  },
+  {
+    "service_type": "Stoptrein"
+  },
+  {
+    "service_type": "Taxibus ipv trein"
+  }
+]
+*/

@@ -1,0 +1,64 @@
+SELECT 
+    DISTINCT stop_station_name, 
+    ROUND(AVG(stop_departure_delay),2) as avg_stop_delay, 
+    ROUND(AVG(stop_arrival_delay),2) as avg_departure_delay
+FROM train_services
+GROUP BY stop_station_name
+HAVING COUNT(stop_station_name) > 50
+ORDER BY avg_departure_delay DESC
+LIMIT 10
+
+/*
+[
+  {
+    "stop_station_name": "Köln-Ehrenfeld",
+    "avg_stop_delay": "12.88",
+    "avg_departure_delay": "13.10"
+  },
+  {
+    "stop_station_name": "Dresden Hbf",
+    "avg_stop_delay": "10.34",
+    "avg_departure_delay": "10.34"
+  },
+  {
+    "stop_station_name": "Aschaffenburg",
+    "avg_stop_delay": "9.71",
+    "avg_departure_delay": "9.71"
+  },
+  {
+    "stop_station_name": "Montabaur",
+    "avg_stop_delay": "6.47",
+    "avg_departure_delay": "7.10"
+  },
+  {
+    "stop_station_name": "Köln Hbf",
+    "avg_stop_delay": "6.60",
+    "avg_departure_delay": "6.24"
+  },
+  {
+    "stop_station_name": "Emmerich-Elten",
+    "avg_stop_delay": "5.01",
+    "avg_departure_delay": "5.01"
+  },
+  {
+    "stop_station_name": "Bad Bentheim",
+    "avg_stop_delay": "4.61",
+    "avg_departure_delay": "4.97"
+  },
+  {
+    "stop_station_name": "Köln Messe/Deutz",
+    "avg_stop_delay": "5.05",
+    "avg_departure_delay": "4.71"
+  },
+  {
+    "stop_station_name": "Hannover Hbf",
+    "avg_stop_delay": "4.55",
+    "avg_departure_delay": "4.60"
+  },
+  {
+    "stop_station_name": "Praest",
+    "avg_stop_delay": "4.57",
+    "avg_departure_delay": "4.57"
+  }
+]
+*/

@@ -1,0 +1,14 @@
+SELECT COUNT(1) 
+FROM train_services
+
+-- 44093748 rows in total
+
+SELECT MIN(service_date)
+FROM train_services
+
+-- 2024-10-01
+
+SELECT MAX(service_date)
+FROM train_services
+
+-- 2025-03-31

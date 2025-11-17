@@ -1,0 +1,142 @@
+SELECT
+    service_type,
+    COUNT(DISTINCT service_rdt_id) FILTER (WHERE service_completely_cancelled = true) AS services_completely_cancelled,
+    COUNT(DISTINCT service_rdt_id) FILTER (WHERE service_partly_cancelled = true) AS services_partly_cancelled,
+    COUNT(*) FILTER (WHERE stop_departure_cancelled = true) AS stops_departure_cancelled
+FROM train_services
+GROUP BY service_type
+ORDER BY 
+    services_completely_cancelled DESC, 
+    services_partly_cancelled DESC, 
+    stops_departure_cancelled DESC
+
+/*
+[
+  {
+    "service_type": "Sprinter",
+    "services_completely_cancelled": "6091",
+    "services_partly_cancelled": "26925",
+    "stops_departure_cancelled": "753820"
+  },
+  {
+    "service_type": "Intercity",
+    "services_completely_cancelled": "4555",
+    "services_partly_cancelled": "29598",
+    "stops_departure_cancelled": "654908"
+  },
+  {
+    "service_type": "Stoptrein",
+    "services_completely_cancelled": "4454",
+    "services_partly_cancelled": "10595",
+    "stops_departure_cancelled": "214740"
+  },
+  {
+    "service_type": "Sneltrein",
+    "services_completely_cancelled": "2027",
+    "services_partly_cancelled": "10281",
+    "stops_departure_cancelled": "265432"
+  },
+  {
+    "service_type": "Intercity direct",
+    "services_completely_cancelled": "1815",
+    "services_partly_cancelled": "4209",
+    "stops_departure_cancelled": "52432"
+  },
+  {
+    "service_type": "EuroCity",
+    "services_completely_cancelled": "481",
+    "services_partly_cancelled": "647",
+    "stops_departure_cancelled": "17780"
+  },
+  {
+    "service_type": "Stopbus ipv trein",
+    "services_completely_cancelled": "468",
+    "services_partly_cancelled": "444",
+    "stops_departure_cancelled": "6896"
+  },
+  {
+    "service_type": "Metro ipv trein",
+    "services_completely_cancelled": "359",
+    "services_partly_cancelled": "359",
+    "stops_departure_cancelled": "1436"
+  },
+  {
+    "service_type": "Eurocity Direct",
+    "services_completely_cancelled": "311",
+    "services_partly_cancelled": "866",
+    "stops_departure_cancelled": "9524"
+  },
+  {
+    "service_type": "Snelbus ipv trein",
+    "services_completely_cancelled": "245",
+    "services_partly_cancelled": "94",
+    "stops_departure_cancelled": "436"
+  },
+  {
+    "service_type": "Taxibus ipv trein",
+    "services_completely_cancelled": "90",
+    "services_partly_cancelled": "85",
+    "stops_departure_cancelled": "680"
+  },
+  {
+    "service_type": "Speciale Trein",
+    "services_completely_cancelled": "50",
+    "services_partly_cancelled": "84",
+    "stops_departure_cancelled": "1296"
+  },
+  {
+    "service_type": "Eurostar",
+    "services_completely_cancelled": "37",
+    "services_partly_cancelled": "181",
+    "stops_departure_cancelled": "1600"
+  },
+  {
+    "service_type": "Nightjet",
+    "services_completely_cancelled": "23",
+    "services_partly_cancelled": "106",
+    "stops_departure_cancelled": "2176"
+  },
+  {
+    "service_type": "ICE International",
+    "services_completely_cancelled": "12",
+    "services_partly_cancelled": "118",
+    "stops_departure_cancelled": "2040"
+  },
+  {
+    "service_type": "Extra trein",
+    "services_completely_cancelled": "5",
+    "services_partly_cancelled": "6",
+    "stops_departure_cancelled": "40"
+  },
+  {
+    "service_type": "Int. Trein",
+    "services_completely_cancelled": "3",
+    "services_partly_cancelled": "1",
+    "stops_departure_cancelled": "4"
+  },
+  {
+    "service_type": "European Sleeper",
+    "services_completely_cancelled": "2",
+    "services_partly_cancelled": "10",
+    "stops_departure_cancelled": "168"
+  },
+  {
+    "service_type": "Nachttrein",
+    "services_completely_cancelled": "1",
+    "services_partly_cancelled": "9",
+    "stops_departure_cancelled": "56"
+  },
+  {
+    "service_type": "Bus",
+    "services_completely_cancelled": "0",
+    "services_partly_cancelled": "0",
+    "stops_departure_cancelled": "0"
+  },
+  {
+    "service_type": "Belbus",
+    "services_completely_cancelled": "0",
+    "services_partly_cancelled": "0",
+    "stops_departure_cancelled": "0"
+  }
+]
+*/

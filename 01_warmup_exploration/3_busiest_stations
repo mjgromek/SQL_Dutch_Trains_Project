@@ -1,0 +1,50 @@
+SELECT DISTINCT stop_station_name, COUNT(1) as stop_count
+FROM train_services
+GROUP BY stop_station_name
+ORDER BY stop_count DESC
+LIMIT 10
+
+/*
+[
+  {
+    "stop_station_name": "Utrecht Centraal",
+    "stop_count": "940068"
+  },
+  {
+    "stop_station_name": "Amsterdam Centraal",
+    "stop_count": "834944"
+  },
+  {
+    "stop_station_name": "Amsterdam Sloterdijk",
+    "stop_count": "635068"
+  },
+  {
+    "stop_station_name": "Rotterdam Centraal",
+    "stop_count": "590296"
+  },
+  {
+    "stop_station_name": "Schiphol Airport",
+    "stop_count": "561984"
+  },
+  {
+    "stop_station_name": "Zwolle",
+    "stop_count": "515920"
+  },
+  {
+    "stop_station_name": "Den Haag Centraal",
+    "stop_count": "487500"
+  },
+  {
+    "stop_station_name": "Arnhem Centraal",
+    "stop_count": "461816"
+  },
+  {
+    "stop_station_name": "Leiden Centraal",
+    "stop_count": "454488"
+  },
+  {
+    "stop_station_name": "Groningen",
+    "stop_count": "437900"
+  }
+]
+*/

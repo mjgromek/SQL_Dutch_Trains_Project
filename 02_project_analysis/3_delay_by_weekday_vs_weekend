@@ -1,0 +1,2 @@
+SELECT service_date
+FROM train_services

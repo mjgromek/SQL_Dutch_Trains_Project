@@ -1,0 +1,159 @@
+SELECT 
+    stop_station_name,
+    COUNT(*) FILTER (WHERE stop_departure_delay = 0) AS on_time_departures,
+    COUNT(stop_departure_delay) AS total_departures_with_delay,
+    ROUND(
+        100.0 * COUNT(*) FILTER (WHERE stop_departure_delay = 0)
+        / NULLIF(COUNT(stop_departure_delay), 0),
+        2
+    ) AS percentage_on_time
+FROM train_services
+WHERE stop_departure_delay IS NOT NULL
+GROUP BY stop_station_name
+HAVING COUNT(stop_station_name) > 50
+ORDER BY percentage_on_time DESC
+LIMIT 10
+
+/*
+[
+  {
+    "stop_station_name": "Dortmund-Kirchderne",
+    "on_time_departures": "22556",
+    "total_departures_with_delay": "22556",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Dortmund-Derne",
+    "on_time_departures": "22556",
+    "total_departures_with_delay": "22556",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Capelsebrug",
+    "on_time_departures": "2664",
+    "total_departures_with_delay": "2664",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Coesfeld (Westf)",
+    "on_time_departures": "23252",
+    "total_departures_with_delay": "23252",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Amsterdam Van der Madeweg",
+    "on_time_departures": "9532",
+    "total_departures_with_delay": "9532",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Bork (Westf)",
+    "on_time_departures": "22556",
+    "total_departures_with_delay": "22556",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Ahaus",
+    "on_time_departures": "23204",
+    "total_departures_with_delay": "23204",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Berlin Gesundbrunnen",
+    "on_time_departures": "260",
+    "total_departures_with_delay": "260",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Altenberge",
+    "on_time_departures": "26132",
+    "total_departures_with_delay": "26132",
+    "percentage_on_time": "100.00"
+  },
+  {
+    "stop_station_name": "Dülmen",
+    "on_time_departures": "22556",
+    "total_departures_with_delay": "22556",
+    "percentage_on_time": "100.00"
+  }
+]
+*/
+
+SELECT 
+    stop_station_name,
+    COUNT(*) FILTER (WHERE stop_departure_delay = 0) AS on_time_departures,
+    COUNT(stop_departure_delay) AS total_departures_with_delay,
+    ROUND(
+        100.0 * COUNT(*) FILTER (WHERE stop_departure_delay = 0)
+        / NULLIF(COUNT(stop_departure_delay), 0),
+        2
+    ) AS percentage_on_time
+FROM train_services
+WHERE stop_departure_delay IS NOT NULL
+GROUP BY stop_station_name
+HAVING COUNT(stop_station_name) > 50
+ORDER BY percentage_on_time
+LIMIT 10
+
+[
+  {
+    "stop_station_name": "Wijhe",
+    "on_time_departures": "11400",
+    "total_departures_with_delay": "58068",
+    "percentage_on_time": "19.63"
+  },
+  {
+    "stop_station_name": "Leeuwarden Camminghaburen",
+    "on_time_departures": "9408",
+    "total_departures_with_delay": "45824",
+    "percentage_on_time": "20.53"
+  },
+  {
+    "stop_station_name": "Nuth",
+    "on_time_departures": "10036",
+    "total_departures_with_delay": "45784",
+    "percentage_on_time": "21.92"
+  },
+  {
+    "stop_station_name": "Hengelo Gezondheidspark",
+    "on_time_departures": "11284",
+    "total_departures_with_delay": "49980",
+    "percentage_on_time": "22.58"
+  },
+  {
+    "stop_station_name": "Zuidhorn",
+    "on_time_departures": "18956",
+    "total_departures_with_delay": "64384",
+    "percentage_on_time": "29.44"
+  },
+  {
+    "stop_station_name": "De Westereen",
+    "on_time_departures": "15280",
+    "total_departures_with_delay": "45824",
+    "percentage_on_time": "33.34"
+  },
+  {
+    "stop_station_name": "Hurdegaryp",
+    "on_time_departures": "15728",
+    "total_departures_with_delay": "45968",
+    "percentage_on_time": "34.22"
+  },
+  {
+    "stop_station_name": "Dalen",
+    "on_time_departures": "11648",
+    "total_departures_with_delay": "32608",
+    "percentage_on_time": "35.72"
+  },
+  {
+    "stop_station_name": "Maarn",
+    "on_time_departures": "20032",
+    "total_departures_with_delay": "55692",
+    "percentage_on_time": "35.97"
+  },
+  {
+    "stop_station_name": "Zaandijk Zaanse Schans",
+    "on_time_departures": "27424",
+    "total_departures_with_delay": "75292",
+    "percentage_on_time": "36.42"
+  }
+]

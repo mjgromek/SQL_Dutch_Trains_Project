@@ -1,0 +1,111 @@
+SELECT DISTINCT service_date, COUNT(1) as services_count
+FROM train_services
+GROUP BY service_date
+ORDER BY services_count DESC
+LIMIT 25
+
+
+/*
+[
+  {
+    "service_date": "2024-12-10",
+    "services_count": "270768"
+  },
+  {
+    "service_date": "2025-02-18",
+    "services_count": "270652"
+  },
+  {
+    "service_date": "2025-02-20",
+    "services_count": "270552"
+  },
+  {
+    "service_date": "2025-01-09",
+    "services_count": "269880"
+  },
+  {
+    "service_date": "2025-02-19",
+    "services_count": "269704"
+  },
+  {
+    "service_date": "2025-02-21",
+    "services_count": "268712"
+  },
+  {
+    "service_date": "2025-03-11",
+    "services_count": "268284"
+  },
+  {
+    "service_date": "2024-10-31",
+    "services_count": "268156"
+  },
+  {
+    "service_date": "2024-10-29",
+    "services_count": "267556"
+  },
+  {
+    "service_date": "2025-02-17",
+    "services_count": "267304"
+  },
+  {
+    "service_date": "2025-03-04",
+    "services_count": "267044"
+  },
+  {
+    "service_date": "2024-10-30",
+    "services_count": "266692"
+  },
+  {
+    "service_date": "2025-02-13",
+    "services_count": "265896"
+  },
+  {
+    "service_date": "2024-10-28",
+    "services_count": "265848"
+  },
+  {
+    "service_date": "2025-01-20",
+    "services_count": "265540"
+  },
+  {
+    "service_date": "2025-03-05",
+    "services_count": "265424"
+  },
+  {
+    "service_date": "2025-03-03",
+    "services_count": "264748"
+  },
+  {
+    "service_date": "2024-11-27",
+    "services_count": "264592"
+  },
+  {
+    "service_date": "2025-03-20",
+    "services_count": "264588"
+  },
+  {
+    "service_date": "2025-03-12",
+    "services_count": "263980"
+  },
+  {
+    "service_date": "2025-02-12",
+    "services_count": "263352"
+  },
+  {
+    "service_date": "2024-11-01",
+    "services_count": "262976"
+  },
+  {
+    "service_date": "2024-12-12",
+    "services_count": "262720"
+  },
+  {
+    "service_date": "2025-01-06",
+    "services_count": "262656"
+  },
+  {
+    "service_date": "2025-03-21",
+    "services_count": "262580"
+  }
+]
+*/

@@ -1,0 +1,23 @@
+CREATE TABLE train_services (
+    service_rdt_id              BIGINT,
+    service_date                DATE,
+    service_type                TEXT,
+    service_company             TEXT,
+    service_train_number        INTEGER,
+    service_completely_cancelled BOOLEAN,
+    service_partly_cancelled    BOOLEAN,
+    service_maximum_delay       INTEGER,
+
+    stop_rdt_id                 BIGINT,
+    stop_station_code           TEXT,
+    stop_station_name           TEXT,
+    stop_arrival_time           TIMESTAMPTZ,
+    stop_arrival_delay          INTEGER,
+    stop_arrival_cancelled      BOOLEAN,
+    stop_departure_time         TIMESTAMPTZ,
+    stop_departure_delay        INTEGER,
+    stop_departure_cancelled    BOOLEAN,
+    stop_platform_change        BOOLEAN,
+    stop_planned_platform       TEXT,
+    stop_actual_platform        TEXT
+);
